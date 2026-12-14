@@ -449,5 +449,17 @@ render();
 </script>
 
 <script>{const b=document.getElementById("burger"),m=document.getElementById("menu");if(b&&m){b.onclick=()=>{const o=m.classList.toggle("open");b.setAttribute("aria-expanded",o)};m.addEventListener("click",e=>{if(e.target.tagName==="A"){m.classList.remove("open");b.setAttribute("aria-expanded",false)}})}}</script>
+<script>
+/* عدّاد زيارات خفي: لا يظهر للزوار، والأرقام في لوحة هجف للمدير العام فقط. لا يُحفظ أي بيانات شخصية. */
+(function(){try{
+  var U="https://jsjdhviwqjfeitmwfxrq.supabase.co/rest/v1/rpc/log_visit",
+      K="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpzamRodml3cWpmZWl0bXdmeHJxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwODA2ODQsImV4cCI6MjExMTY1NjY4NH0.wkEUCS_dgmZutinn00ZGnhySS6eqGfukB-0K1MLTkL4";
+  if(/bot|crawl|spider|preview|headless/i.test(navigator.userAgent))return;
+  var id;try{id=localStorage.getItem("hjf_vid");if(!id){id=(crypto.randomUUID?crypto.randomUUID():String(Math.random()).slice(2)+Date.now());localStorage.setItem("hjf_vid",id)}}catch(e){id="s"+String(Math.random()).slice(2)+Date.now()}
+  var ua=navigator.userAgent,dev=/iPad|Tablet/i.test(ua)?"tablet":/Mobi|Android|iPhone/i.test(ua)?"mobile":"desktop";
+  var src="direct";try{var r=document.referrer&&new URL(document.referrer).hostname;if(r&&r!==location.hostname)src=r.replace(/^www\./,"")}catch(e){}
+  fetch(U,{method:"POST",keepalive:true,headers:{"apikey":K,"Authorization":"Bearer "+K,"Content-Type":"application/json"},body:JSON.stringify({p_page:"qairawan",p_visitor:id,p_device:dev,p_source:src})}).catch(function(){});
+}catch(e){}})();
+</script>
 </body>
 </html>
